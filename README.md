@@ -88,4 +88,22 @@ The classifier trains on the prepared split with the backbone frozen for four ep
 
 The batch-16 FP32 benchmark measured 253 images/s for head training and 163 images/s for fine-tuning. The GPU reached 99% utilization and 397 MiB device memory. The local training run took about 4 minutes 25 seconds across its ten epochs. Its selected checkpoint scored **93.53% accuracy** and **0.9386 macro-F1** on 819 held-out images. The checkpoint and raw metrics are in the ignored `runs/mobilenetv2-phase3/` directory. [Phase 3 metrics and training curves](reports/phase-3.md).
 
+## Detection and hybrid inference
+
+Save the [Material Identification v2 YOLO export](https://www.kaggle.com/datasets/viswaprakash1990/garbage-detection) as `data/detection_sources/garbage-detection.zip` and [Suman Kunwar's Post-Event Waste](https://www.kaggle.com/datasets/sumn2u/posteventwaste) as `data/detection_sources/posteventwaste.zip`. The first is attributed to [Material Identification on Roboflow Universe](https://universe.roboflow.com/material-identification/garbage-classification-3/dataset/2) under CC BY 4.0. The second is attributed to [D.Waste](https://www.dwaste.live/dataset/) under CC BY-SA 4.0. The prepared data adds one-class labels and new split assignments.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_detection
+.\.venv\Scripts\python.exe -m scripts.train_detector --benchmark --batch 8 --imgsz 416
+.\.venv\Scripts\python.exe -m scripts.train_detector --batch 8 --imgsz 416
+.\.venv\Scripts\python.exe -m scripts.predict_waste --mode hybrid path\to\image.jpg
+.\.venv\Scripts\python.exe -m scripts.predict_waste --mode classify path\to\image.jpg
+```
+
+Preparation maps biological and biodegradable labels to organic for source accounting. It drops images with out-of-scope annotations to avoid teaching the detector to ignore unboxed items. Retained boxes all use YOLO class `0: waste`. The split groups known source originals and visually near-identical images, removes overlaps detected against the classifier manifest, and keeps the single Post-Event Waste collection in training. Selected upstream test images remain in the holdout. `train.yaml` references only train and validation. Use `phase5.yaml` for the reserved detection test in Phase 5.
+
+Hybrid mode returns pixel-space boxes, detector confidence, and one of the five materials with its separate classifier confidence for each valid crop. Standalone mode classifies the whole image using the same saved MobileNetV2 model. Both default to CPU and accept `--device cuda:0`.
+
+[Phase 4 data, validation metrics, and hybrid checks](reports/phase-4.md).
+
 The planned application will use React with Tailwind CSS and a FastAPI backend.

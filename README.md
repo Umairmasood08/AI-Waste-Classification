@@ -67,6 +67,25 @@ RealWaste contributed 3,477 images, including all organic images. TrashNet contr
 - **AI for Waste Sorting** on Roboflow Universe lists CC BY 4.0 and two object detection dataset versions. Its labels include banana peel, orange peel and organic, as well as examples of each recyclable category. Review the generic organic label for consistency with the peel labels before merging them. [AI for Waste Sorting](https://universe.roboflow.com/clownfish-hmpwq/ai-for-waste-sorting-molu9).
 - **Organic Wastes** lists object boxes for apple cores, banana peels, eggshells and other food scraps under CC BY 4.0. The public listing has no export version, so treat it as a lead. [Organic Wastes](https://universe.roboflow.com/tupt-ytg9d/organic-wastes-eojh3).
 
-## Later phases
+## Train MobileNetV2 on the local Quadro M1200
 
-Use the prepared 70/15/15 train, validation and test split. Fine-tune MobileNetV2 in two stages: train the classifier with the backbone frozen, then unfreeze upper backbone layers and fine-tune at a lower learning rate. Classifier targets are **80% accuracy** and **0.75 macro-F1**. The application will use React with Tailwind CSS and a FastAPI backend.
+On the verified Windows system (driver 581.15), install the CUDA 12.6 wheels after the base setup. Point temporary files at the project drive to accommodate the approximately 2.6 GB PyTorch wheel.
+
+```powershell
+New-Item -ItemType Directory -Force .python/cuda-tmp | Out-Null
+$env:TEMP = "$PWD/.python/cuda-tmp"
+$env:TMP = $env:TEMP
+$env:PIP_CACHE_DIR = "$PWD/.python/pip-cache"
+.\.venv\Scripts\python.exe -m pip install --no-deps --index-url https://download.pytorch.org/whl/cu126 torch==2.9.1+cu126 torchvision==0.24.1+cu126
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m scripts.train_mobilenet --benchmark --batch-size 16 --output runs/mobilenetv2-benchmark-b16
+.\.venv\Scripts\python.exe -m scripts.train_mobilenet --batch-size 16 --head-epochs 4 --fine-epochs 6 --output runs/mobilenetv2-phase3
+```
+
+Run installation in a dedicated PowerShell session so the temporary-file settings are scoped to that session. The CUDA wheels use the existing NVIDIA driver. Each training invocation takes a fresh output directory.
+
+The classifier trains on the prepared split with the backbone frozen for four epochs. It then unfreezes the last five feature blocks for six epochs at a lower learning rate. The best checkpoint in each stage is selected by validation macro-F1, with accuracy as the tiebreaker. The best fine-tuned checkpoint is evaluated once on the held-out test set against **80% accuracy** and **0.75 macro-F1**.
+
+The batch-16 FP32 benchmark measured 253 images/s for head training and 163 images/s for fine-tuning. The GPU reached 99% utilization and 397 MiB device memory. The local training run took about 4 minutes 25 seconds across its ten epochs. Its selected checkpoint scored **93.53% accuracy** and **0.9386 macro-F1** on 819 held-out images. The checkpoint and raw metrics are in the ignored `runs/mobilenetv2-phase3/` directory. [Phase 3 metrics and training curves](reports/phase-3.md).
+
+The planned application will use React with Tailwind CSS and a FastAPI backend.

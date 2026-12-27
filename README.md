@@ -114,4 +114,6 @@ The [Phase 5 report](reports/phase-5.md) records the reserved detector test metr
 
 The [Phase 6A report](reports/phase-6a.md) compares the original and extended YOLO11n validation runs. The extended run uses `python -m scripts.train_detector --name yolo-phase6a --batch 8 --imgsz 416 --epochs 50 --patience 10`.
 
+The [Phase 6B report](reports/phase-6b.md) documents source-labeled crop preparation, training, and validation. Run `python -m scripts.prepare_crops`, `python -m scripts.train_crop_classifier`, and `python -m scripts.evaluate_crop_classifier` to reproduce it from the saved source archives.
+
 The planned application will use React with Tailwind CSS and a FastAPI backend.

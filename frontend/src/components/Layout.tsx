@@ -10,7 +10,7 @@ export function Layout() {
   }, [pathname])
 
   return (
-    <div className={`flex min-h-screen flex-col ${pathname === '/' ? 'bg-[#faf7ef] text-[#192c26]' : 'bg-slate-50 text-slate-900'}`}>
+    <div className={`flex min-h-screen flex-col ${['/', '/classification', '/detection'].includes(pathname) ? 'bg-[#faf7ef] text-[#192c26]' : 'bg-slate-50 text-slate-900'}`}>
       <a href="#content" className="sr-only focus:not-sr-only focus:p-4">Skip to content</a>
       <Navbar key={pathname} />
       <main id="content" tabIndex={-1} className={pathname === '/' ? 'flex-1' : 'mx-auto w-full max-w-7xl flex-1 px-6 py-10'}>

@@ -76,10 +76,10 @@ export function Home() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to="/classification" className={`${action} bg-[#10392e] text-white hover:bg-emerald-800`}>
-              Classification <ArrowUpRight size={16} />
+              Classify Waste <ArrowUpRight size={16} />
             </Link>
             <Link to="/detection" className={`${action} border border-emerald-900 text-emerald-950 hover:bg-emerald-100`}>
-              Detection <ArrowUpRight size={16} />
+              Detect Objects <ArrowUpRight size={16} />
             </Link>
           </div>
         </div>

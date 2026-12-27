@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--epochs", type=int, default=18)
     parser.add_argument("--patience", type=int, default=5)
     parser.add_argument("--benchmark", action="store_true")
+    parser.add_argument("--name", default=None)
     args = parser.parse_args()
     if not torch.cuda.is_available():
         parser.error("CUDA is unavailable")
@@ -29,7 +30,7 @@ def main():
     from ultralytics import YOLO, settings
 
     settings.update({"sync": False})
-    name = "yolo-phase4-benchmark" if args.benchmark else "yolo-phase4"
+    name = args.name or ("yolo-phase4-benchmark" if args.benchmark else "yolo-phase4")
     run = ROOT / "runs" / name
     if run.exists():
         parser.error(f"Output already exists: {run}")

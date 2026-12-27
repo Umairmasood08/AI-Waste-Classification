@@ -110,4 +110,8 @@ Hybrid mode returns pixel-space boxes, detector confidence, and one of the five 
 
 The [Phase 5 report](reports/phase-5.md) records the reserved detector test metrics, matched hybrid material results, CPU and GPU timing, confidence behavior, representative predictions, and limits. Run `python -m scripts.evaluate_phase5` with the project environment to regenerate the hybrid metrics and figures from the saved checkpoints. Run `python -m scripts.check_confidence` for the validation-only confidence check.
 
+## Phase 6 model improvement
+
+The [Phase 6A report](reports/phase-6a.md) compares the original and extended YOLO11n validation runs. The extended run uses `python -m scripts.train_detector --name yolo-phase6a --batch 8 --imgsz 416 --epochs 50 --patience 10`.
+
 The planned application will use React with Tailwind CSS and a FastAPI backend.

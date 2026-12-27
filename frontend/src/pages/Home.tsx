@@ -1,3 +1,4 @@
+import { outcomes, total } from '../data/research'
 import { ArrowRight, ArrowUpRight, Boxes, ScanLine } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { MaterialGallery, VisionDemo } from '../components/MaterialStudy'
@@ -10,12 +11,12 @@ function Research() {
     <section className="grid grid-cols-2 items-center gap-6 border-y border-emerald-950/20 py-9 md:grid-cols-[1.4fr_1fr_1fr]">
       <div className="col-span-2 md:col-span-1">
         <h2 className="editorial text-3xl">MobileNetV2 results</h2>
-        <p className="my-2 text-sm">Evaluated on 819 held-out images</p>
+        <p className="my-2 text-sm">Evaluated on {total('test')} held-out images</p>
         <Link className="inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline" to="/research">
           Research &amp; Results <ArrowUpRight size={17} />
         </Link>
       </div>
-      {[['93.53', 'Test accuracy'], ['93.86', 'Macro F1-score']].map(([value, label]) => (
+      {outcomes.map(({ achieved: value, name: label }) => (
         <div key={label} className="md:border-l md:border-emerald-950/20 md:pl-8">
           <p className="editorial text-[clamp(2.25rem,6vw,5rem)] leading-none">{value}<span className="text-[0.65em] text-emerald-700">%</span></p>
           <p className="mt-2 text-sm">{label}</p>

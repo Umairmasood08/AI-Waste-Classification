@@ -1,0 +1,13 @@
+/.venv/
+/.python/
+/data/
+/weights/
+/runs/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+.env

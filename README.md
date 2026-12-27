@@ -116,4 +116,6 @@ The [Phase 6A report](reports/phase-6a.md) compares the original and extended YO
 
 The [Phase 6B report](reports/phase-6b.md) documents source-labeled crop preparation, training, and validation. Run `python -m scripts.prepare_crops`, `python -m scripts.train_crop_classifier`, and `python -m scripts.evaluate_crop_classifier` to reproduce it from the saved source archives.
 
+The [Phase 6C report](reports/phase-6c.md) compares complete hybrid pipelines on validation images and records the selected configuration. Run `python -m scripts.compare_hybrid` to regenerate the comparison. Run `python -m scripts.predict_improved path\to\image.jpg` for the selected pipeline. The original standalone classifier remains available through `scripts.predict_waste --mode classify`.
+
 The planned application will use React with Tailwind CSS and a FastAPI backend.

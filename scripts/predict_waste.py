@@ -50,18 +50,20 @@ class WastePredictor:
             )
         return predictions
 
-    def predict(self, image, confidence=0.25, image_size=416):
+    def predict(self, image, confidence=0.25, image_size=416, padding=0.0, iou=0.7):
         if self.detector is None:
             return self.classify([image])[0]
         rgb = image.convert("RGB")
         result, = self.detector.predict(
-            rgb, conf=confidence, imgsz=image_size, device=str(self.device), verbose=False,
+            rgb, conf=confidence, imgsz=image_size, iou=iou, device=str(self.device), verbose=False,
         )
         crops, detections = [], []
         for left, top, right, bottom, score, _ in result.boxes.data.cpu().tolist():
+            pad_x = (right - left) * padding
+            pad_y = (bottom - top) * padding
             box = (
-                max(0, math.floor(left)), max(0, math.floor(top)),
-                min(rgb.width, math.ceil(right)), min(rgb.height, math.ceil(bottom)),
+                max(0, math.floor(left - pad_x)), max(0, math.floor(top - pad_y)),
+                min(rgb.width, math.ceil(right + pad_x)), min(rgb.height, math.ceil(bottom + pad_y)),
             )
             if box[0] < box[2] and box[1] < box[3]:
                 crops.append(rgb.crop(box))

@@ -106,4 +106,8 @@ Hybrid mode returns pixel-space boxes, detector confidence, and one of the five 
 
 [Phase 4 data, validation metrics, and hybrid checks](reports/phase-4.md).
 
+## Final evaluation
+
+The [Phase 5 report](reports/phase-5.md) records the reserved detector test metrics, matched hybrid material results, CPU and GPU timing, confidence behavior, representative predictions, and limits. Run `python -m scripts.evaluate_phase5` with the project environment to regenerate the hybrid metrics and figures from the saved checkpoints. Run `python -m scripts.check_confidence` for the validation-only confidence check.
+
 The planned application will use React with Tailwind CSS and a FastAPI backend.

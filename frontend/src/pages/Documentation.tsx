@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowDown, ArrowUpRight, ChevronDown, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ComparisonTable } from '../components/ComparisonTable'
@@ -138,6 +138,7 @@ VITE_DETECTION_URL=`}</Snippet>
 ]
 
 function SectionIndex() {
+  const toggle = useRef<HTMLButtonElement>(null)
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('overview')
@@ -166,8 +167,13 @@ function SectionIndex() {
     .filter(({ i }) => terms.every(term => (index[i] ?? '').includes(term)))
   return (
     <nav aria-label="Documentation sections" className="sticky top-2 z-10 self-start rounded-2xl border border-emerald-950/15 bg-[#faf7ef] p-4 shadow-sm lg:top-6"
-      onKeyDown={event => { if (event.key === 'Escape') setOpen(false) }}>
-      <button className="flex w-full items-center justify-between font-semibold lg:hidden" aria-expanded={open} aria-controls="doc-index" onClick={() => setOpen(!open)}>
+      onKeyDown={event => {
+        if (event.key === 'Escape' && open && toggle.current?.offsetWidth) {
+          setOpen(false)
+          toggle.current.focus()
+        }
+      }}>
+      <button ref={toggle} className="flex w-full items-center justify-between font-semibold lg:hidden" aria-expanded={open} aria-controls="doc-index" onClick={() => setOpen(!open)}>
         Browse sections <ChevronDown size={18} className={open ? 'rotate-180' : ''} />
       </button>
       <div id="doc-index" className={`${open ? 'block' : 'hidden'} mt-4 max-h-[65dvh] overflow-auto p-1 lg:mt-0 lg:block lg:max-h-[88dvh]`}>

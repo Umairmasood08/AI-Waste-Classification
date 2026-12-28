@@ -5,7 +5,7 @@ html {
 }
 
 @keyframes arrive {
-  from { opacity: 0; transform: translateY(12px); }
+  from { transform: translateY(12px); }
 }
 
 .editorial {

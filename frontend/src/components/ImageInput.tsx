@@ -9,9 +9,10 @@ type Props = {
   onRemove: () => void
   browseRef: Ref<HTMLButtonElement>
   overlay?: ReactNode
+  previewAlt?: string
 }
 
-export function ImageInput({ file, checking, onFiles, onRemove, browseRef, overlay }: Props) {
+export function ImageInput({ file, checking, onFiles, onRemove, browseRef, overlay, previewAlt }: Props) {
   const picker = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
   const preview = useRef<HTMLImageElement>(null)
@@ -40,7 +41,7 @@ export function ImageInput({ file, checking, onFiles, onRemove, browseRef, overl
       {file ? (
         <>
           <div className="relative">
-            <img ref={preview} alt="Selected waste photograph"
+            <img ref={preview} alt={previewAlt ?? 'Selected waste photograph'}
               className={overlay === undefined ? 'h-64 w-full rounded-xl bg-[#f4f2eb] object-contain' : 'block h-auto w-full rounded-xl'} />
             {overlay}
           </div>

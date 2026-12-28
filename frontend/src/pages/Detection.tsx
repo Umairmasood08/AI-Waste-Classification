@@ -121,6 +121,7 @@ export function Detection() {
             </button>}
           </div>
           <ImageInput file={file} checking={state.status === 'checking'} onFiles={choose}
+            previewAlt={sample ? 'Demo scene with plastic and glass bottles, a can, newspapers and a banana peel' : undefined}
             onRemove={sample && upload ? clear : remove} browseRef={browse}
             overlay={visible && objects.length > 0 ? <ObjectBoxes objects={objects} selected={selected} select={select} /> : null} />
           {sample && upload ?

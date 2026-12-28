@@ -1,16 +1,47 @@
-# React + Vite
+# EcoVision AI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and TypeScript application for exploring waste classification, object detection and the project's research. The seven pages include interactive examples, documentation and results from research snapshot `7087a78`.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install Node.js 24 or newer with npm. The research validation script uses native TypeScript imports. From the repository root on a branch containing this frontend, run
 
-## React Compiler
+```sh
+cd frontend
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the local URL printed by Vite. Stop the server with Ctrl+C. On Windows, use `npm.cmd` if PowerShell blocks the npm script. Run the remaining commands from `frontend/`.
 
-## Expanding the Oxlint configuration
+## Demo mode and optional integration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+**FastAPI integration is pending.** The default demos require no backend, Python installation, weights or credentials.
+
+- Classification accepts one nonempty JPEG, PNG or WebP up to 10 MiB. Choose a standard or low-confidence example. The simulated result is independent of the uploaded photo.
+- Detection accepts the same formats for local preview. Run the sample demo to inspect a separate photo with hand-placed boxes, or choose the no-detections example. Demo uploads stay in the browser.
+
+Leave the following settings blank or unset for demos. To connect a compatible service, put its full endpoint URL in the corresponding entry in `.env.local` and restart Vite or rebuild.
+
+```dotenv
+VITE_CLASSIFICATION_URL=
+VITE_DETECTION_URL=
+```
+
+Each configured page defaults to live mode. Running live inference sends the selected image to that endpoint. Vite embeds these values in browser code, so never include secrets. The client posts multipart form data with a `file` field and a 30-second timeout. See `src/services/` for client validation. No server routes are assumed.
+
+## Check and preview
+
+```sh
+npm run typecheck
+npm run lint
+npm run validate:research
+npm run build
+npm run preview
+```
+
+The build also runs typecheck. Open the preview URL printed by Vite to check the production bundle. For deployment, serve `dist/` at the site root and route unknown application paths to `index.html` so direct visits and refreshes work. Serve static assets, including `/reports/`, as files.
+
+## Research sources
+
+The typed datasets live in `src/data/research.ts` and `src/data/detectionResearch.ts`. Check updates against the [pinned research reports](https://github.com/Umairmasood08/AI-Waste-Classification/tree/7087a78/reports). Keep standalone test scores, fixed detection tests and validation-only optimization separate. The validation command checks metric consistency, split counts and figure availability.

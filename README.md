@@ -119,3 +119,7 @@ The [Phase 6B report](reports/phase-6b.md) documents source-labeled crop prepara
 The [Phase 6C report](reports/phase-6c.md) compares complete hybrid pipelines on validation images and records the selected configuration. Run `python -m scripts.compare_hybrid` to regenerate the comparison. Run `python -m scripts.predict_improved path\to\image.jpg` for the selected pipeline. The original standalone classifier remains available through `scripts.predict_waste --mode classify`.
 
 The planned application will use React with Tailwind CSS and a FastAPI backend.
+
+## One-cycle hybrid optimization
+
+The [one-cycle evaluation report](reports/cycle-evaluation.md) records the single additional crop-aware training attempt, validation-only confidence and padding selection, and fixed-test before/after comparison. The new classifier candidate did not beat the existing Phase 6B checkpoint on validation, so the selected pipeline continues to use the Phase 6A detector and Phase 6B classifier. Reproduce the checks with `python -m scripts.compare_cycle`, `python -m scripts.tune_cycle`, `python -m scripts.evaluate_cycle`, and `python -m scripts.evaluate_cycle_detector`. The training command `python -m scripts.train_detector_crops` creates a fresh ignored output directory and is not part of routine evaluation.

@@ -1,3 +1,4 @@
+import { DetectionResearch } from '../components/DetectionResearch'
 import { lazy, Suspense } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import curves from '../assets/phase-3-curves.png'
@@ -8,11 +9,7 @@ const Charts = lazy(() => import('../components/ResearchCharts'))
 const heading = 'editorial mb-5 text-4xl leading-tight sm:text-5xl'
 const section = 'border-t border-emerald-950/20 py-12 md:py-16'
 const number = (n: number) => n.toLocaleString('en')
-const pending = [
-  ['YOLO11n detection', 'The CPU check used COCO-pretrained weights on a sample photo. Waste-specific bounding-box annotations and detection precision, recall and mean average precision (mAP) are pending.'],
-  ['Initial hybrid evaluation', 'End-to-end results for detection, cropping and material classification are pending. Missed objects never reach the classifier. A poor crop can remove useful cues. The demo uses hand-drawn boxes.'],
-  ['CPU vs. GPU inference', 'Comparable inference latency and throughput are pending. A fair test needs the same checkpoint, inputs, batch size and timing boundaries on both devices.'],
-]
+
 
 function ClassTable({ split = false }: { split?: boolean }) {
   const columns = split ? ['Train', 'Valid.', 'Test', 'Total'] : ['Precision', 'Recall', 'F1', 'Test']
@@ -39,9 +36,11 @@ export function Research() {
   return (
     <article className="leading-relaxed">
       <title>Research &amp; Results | EcoVision AI</title>
-      <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald-800">Phase 3 / MobileNetV2</p>
+      <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald-800">MobileNetV2 / YOLO11n</p>
       <h1 className="editorial mt-5 text-5xl leading-tight sm:text-7xl">Research <em className="text-emerald-700">&amp; results</em></h1>
-      <p className="mt-5 max-w-2xl text-lg">The fine-tuned classifier exceeded both proposal targets on {total('test')} held-out images. These results measure single-image classification only.</p>
+      <p className="mt-5 max-w-2xl text-lg"><a href="#detection-test" className="underline">Jump to detection and hybrid results</a></p>
+      <h2 className="editorial mt-10 text-4xl">Standalone classification</h2>
+      <p className="mt-4">The fine-tuned classifier exceeded both proposal targets on {total('test')} held-out images. These results measure single-image classification only.</p>
       <div className="my-10 grid gap-8 rounded-3xl bg-[#10392e] p-7 text-white sm:grid-cols-2 md:p-12">
         {outcomes.map(({ name, achieved, target }) => (
           <div key={name}>
@@ -127,17 +126,11 @@ export function Research() {
           </figure>
         </div>
       </section>
+      <DetectionResearch />
       <section className={section}>
-        <h2 className={heading}>Evaluations still pending</h2>
-        <div className="grid gap-7 lg:grid-cols-3">
-          {pending.map(([name, text]) => <div key={name}><h3 className="mb-3 font-serif text-2xl">{name}</h3><p>{text}</p></div>)}
-        </div>
+        <h2 className={heading}>CPU vs. GPU inference</h2>
+        <p>Comparable latency and throughput benchmarks remain pending. Both devices need the same checkpoint, inputs, batch size and timing boundaries.</p>
       </section>
-      <section className="rounded-2xl bg-[#e5ebdc] p-6 sm:p-10">
-        <h2 className="editorial mb-4 text-3xl">Next experiments</h2>
-        <p className="max-w-3xl">Visual review covered {collection.spotCheck} images. Review the plastic and glass errors for label issues, reflections and occlusion. Then collect independent examples and annotate mixed scenes with boxes and materials. Compare classification on manually cropped objects with classification on detector crops to isolate localization errors.</p>
-      </section>
-      <p className="mt-6 break-words text-sm text-stone-700">Sources · README.md, reports/phase-3.md and reports/phase-3-curves.png</p>
     </article>
   )
 }

@@ -13,7 +13,7 @@ const steps = [
   { title: 'Crop', icon: Crop, heading: 'Isolate each item',
     text: 'Use each rectangle to cut out a smaller image. Here we follow the glass bottle. A tight crop can exclude nearby objects, but a misplaced box can also cut away useful clues.' },
   { title: 'Classify', icon: Network, heading: 'Score the five materials',
-    text: 'MobileNetV2 would process each crop separately. Its highest material score determines the label. This confidence concerns the material in the crop, not the accuracy of the box.' },
+    text: 'The crop-trained MobileNetV2 processes each crop separately. Its highest material score determines the label. This confidence concerns the material in the crop, not the accuracy of the box.' },
   { title: 'Combine', icon: Tags, heading: 'Return labels to the scene',
     text: 'Pair each material with its original rectangle. Keep detection and classification confidence separate. An item missed by the detector never reaches the classifier.' },
 ]
@@ -54,7 +54,7 @@ export function InferenceWalkthrough() {
   const step = steps[index]
   return (
     <section className="rounded-3xl bg-[#10392e] p-4 text-white sm:p-10">
-      <h2 className="font-serif text-3xl sm:text-5xl">Inside the proposed pipeline</h2>
+      <h2 className="font-serif text-3xl sm:text-5xl">Inside the hybrid pipeline</h2>
       <p className="mt-3 text-sm text-emerald-100">Illustration only. The boxes and labels are hand-authored. No AI runs here.</p>
       <ol className="my-7 grid grid-cols-2 gap-2 sm:grid-cols-5">
         {steps.map(({ title, icon: Icon }, i) => (

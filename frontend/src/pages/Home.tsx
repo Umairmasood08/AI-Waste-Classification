@@ -10,7 +10,7 @@ function Research() {
   return (
     <section className="grid grid-cols-2 items-center gap-6 border-y border-emerald-950/20 py-9 md:grid-cols-[1.4fr_1fr_1fr]">
       <div className="col-span-2 md:col-span-1">
-        <h2 className="editorial text-3xl">MobileNetV2 results</h2>
+        <h2 className="editorial text-3xl">Standalone classification</h2>
         <p className="my-2 text-sm">Evaluated on {total('test')} held-out images</p>
         <Link className="inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline" to="/research">
           Research &amp; Results <ArrowUpRight size={17} />
@@ -34,7 +34,7 @@ function ModelGuide() {
         { title: 'Classification', model: 'MobileNetV2', path: '/classification', crop: '1010 0 500 550',
           description: 'MobileNetV2 extracts visual features from one photo and selects a single material category for the whole image.' },
         { title: 'Multi-object detection', model: 'YOLO11n', path: '/detection', crop: '0 0 1536 1024',
-          description: 'YOLO11n locates objects in a scene. The project has tested pretrained inference. Waste-specific detection is still planned.' },
+          description: 'YOLO11n trained on waste scenes locates objects for a crop-aware MobileNetV2 classifier. Explore a simulated example.' },
       ].map(({ title, model, path, crop, description }, index) => (
         <Link key={model} to={path} className={`group rounded-2xl p-6 sm:p-9 ${index ? 'bg-[#e5ebdc] md:col-span-3' : 'bg-[#10392e] text-white md:col-span-2'}`}>
           <div aria-hidden className="mb-9 flex items-center gap-4">
@@ -52,9 +52,9 @@ function ModelGuide() {
         </Link>
       ))}
       <div className="grid items-center gap-5 rounded-2xl bg-[#eee8da] p-6 sm:p-9 md:col-span-5 lg:grid-cols-[1fr_2fr_auto]">
-        <h3 className="editorial text-3xl">Proposed hybrid workflow</h3>
-        <p className="leading-relaxed">YOLO11n would locate each item. Each box would then become a separate image for MobileNetV2 to classify.</p>
-        <Link className="flex items-center gap-2 font-semibold text-emerald-900 hover:underline" to="/documentation">Project Documentation <ArrowRight size={18} /></Link>
+        <h3 className="editorial text-3xl">Hybrid evaluation</h3>
+        <p className="leading-relaxed">The optimized pipeline uses padded crops and filters overlapping boxes. See how detection and material recognition performed together.</p>
+        <Link className="flex items-center gap-2 font-semibold text-emerald-900 hover:underline" to="/research">View research <ArrowRight size={18} /></Link>
       </div>
     </section>
   )

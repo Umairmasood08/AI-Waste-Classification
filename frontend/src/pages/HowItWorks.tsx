@@ -7,7 +7,7 @@ const details = [
   ['How are photos prepared?', 'The evaluation pipeline corrects image orientation, converts to RGB, resizes and center-crops to 224 × 224 pixels, then normalizes the color channels. Training uses random resized crops and horizontal flips to vary the examples.'],
   ['How does the network learn?', 'Cross-entropy loss penalizes assigning little probability to the correct material. Backpropagation computes gradients, which guide the AdamW optimizer. The learning rate drops from 0.001 to 0.0001 during fine-tuning. Frozen feature blocks stay in evaluation mode so their batch normalization statistics remain fixed.'],
   ['How was the classifier evaluated?', 'The project selected checkpoints by validation macro F1, using accuracy to break ties. Macro F1 gives each category equal weight. The selected fine-tuned classifier was then evaluated on 819 held-out images. These results do not measure multi-object detection.'],
-  ['What can go wrong with detection?', 'The project tested YOLO11n with general-purpose COCO weights. Its object classes differ from the five material labels. Overlap, poor lighting and small objects can lead to missing or inaccurate boxes. Neither confidence score guarantees correctness.'],
+  ['What can go wrong with detection?', 'YOLO11n learned to detect waste as one class. A separately trained MobileNetV2 assigns each crop a material. Overlap, poor lighting and small objects can lead to missing or inaccurate boxes. Neither confidence score guarantees correctness.'],
 ]
 
 export function HowItWorks() {
@@ -16,7 +16,7 @@ export function HowItWorks() {
       <title>How It Works | EcoVision AI</title>
       <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald-800">How it works</p>
       <h1 className="editorial mt-5 text-5xl leading-tight sm:text-7xl">One photo, <em className="text-emerald-700">two questions.</em></h1>
-      <p className="mt-4 max-w-2xl text-lg">Classification asks what an image shows. Detection also asks where each object is. Compare a single crop with the scene it came from.</p>
+      <p className="mt-4 max-w-2xl text-lg">Classification asks what an image shows. Detection also asks where each object is. The trained pipeline filters overlapping boxes using a threshold selected on validation scenes, then adds padding around each crop to preserve context.</p>
       <p className="mt-7 text-sm text-stone-700">Illustrations only · The example boxes and labels are not model outputs.</p>
       <div className="mt-4 grid gap-8 border-b border-emerald-950/20 pb-12 md:grid-cols-2">
         <div>

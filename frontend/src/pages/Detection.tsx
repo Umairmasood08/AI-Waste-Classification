@@ -95,7 +95,7 @@ export function Detection() {
       <title>Multi-Object Detection | EcoVision AI</title>
       <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald-800">YOLO11n / MobileNetV2</p>
       <h1 className="editorial mt-4 text-[clamp(2.25rem,10vw,4.5rem)] leading-tight">Multi-object <em className="text-emerald-700">detection</em></h1>
-      <p className="mt-4 max-w-xl leading-relaxed">Explore several items in one scene. Select a box or an object in the list to examine its crop and compare both confidence scores.</p>
+      <p className="mt-4 max-w-xl leading-relaxed">The trained pipeline pairs waste detection with crop classification. Select a box or an object in the list to examine its crop and compare both confidence scores.</p>
       <div className="my-7 flex flex-wrap items-center justify-between gap-4 border-y border-emerald-950/20 py-5">
         <div role="status" className="max-w-xl text-sm leading-relaxed">
           <strong>{demo ? 'Development demo · Simulated detections' : 'Live detection'}</strong>
@@ -137,7 +137,7 @@ export function Detection() {
       </div>
       <section className="mt-12 grid gap-5 border-t border-emerald-950/20 pt-8 md:grid-cols-[1fr_2fr]">
         <h2 className="editorial text-3xl">Experimental hybrid detection</h2>
-        <p className="leading-relaxed">YOLO11n may miss small or overlapping items. MobileNetV2 assigns each crop one of five materials, even for unfamiliar objects. A strong detection score does not guarantee the correct material. The <Link to="/research" className="font-semibold underline">published results</Link> cover single-image classification only.</p>
+        <p className="leading-relaxed">YOLO11n may miss small or overlapping items. MobileNetV2 assigns each crop one of five materials, even for unfamiliar objects. A strong detection score does not guarantee the correct material. The <Link to="/research" className="font-semibold underline">published results</Link> compare both stages and show how tuning overlap suppression changed validation precision and recall.</p>
       </section>
     </>
   )

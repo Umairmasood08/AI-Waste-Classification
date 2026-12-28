@@ -124,6 +124,10 @@ The planned application will use React with Tailwind CSS and a FastAPI backend.
 
 [Phase 7A](reports/phase-7a.md) quantifies missed objects, localization errors, false positives, object size, and overlap on the detection validation split. [Phase 7B](reports/phase-7b.md) audits dataset integrity and reserves 100 unused images outside the existing splits in ignored `data/phase7-reserved/manifest.json`. [Phase 7C](reports/phase-7c.md) compares a bounded inference-setting sweep on validation only. The validation-selected hybrid command `python -m scripts.predict_improved path\to\image.jpg` now uses NMS IoU 0.50; YOLO and MobileNetV2 checkpoints are unchanged. No Phase 7 test results or training runs were produced.
 
+## Phase 7D targeted detector experiment
+
+[Dataset refinement](reports/phase-7d1.md) reviews disputed annotations and creates a training-only paper sampling list. [Training](reports/phase-7d2.md) records the single 512px YOLO11n fine-tune and GPU memory. [Pipeline evaluation](reports/phase-7d3.md) compares both detectors and complete hybrid inference on validation. The new checkpoint did not improve detection mAP or end-to-end F1, so `scripts.predict_improved` continues to use the preserved Phase 6A YOLO and Phase 6B MobileNetV2. The reserved holdout remains unused.
+
 ## One-cycle hybrid optimization
 
 The [one-cycle evaluation report](reports/cycle-evaluation.md) records the single additional crop-aware training attempt, validation-only confidence and padding selection, and fixed-test before/after comparison. The new classifier candidate did not beat the existing Phase 6B checkpoint on validation, so the selected pipeline continues to use the Phase 6A detector and Phase 6B classifier. Reproduce the checks with `python -m scripts.compare_cycle`, `python -m scripts.tune_cycle`, `python -m scripts.evaluate_cycle`, and `python -m scripts.evaluate_cycle_detector`. The training command `python -m scripts.train_detector_crops` creates a fresh ignored output directory and is not part of routine evaluation.

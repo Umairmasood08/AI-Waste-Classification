@@ -14,7 +14,7 @@ DETECTOR = ROOT / "runs/yolo-phase6a/weights/best.pt"
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run the Phase 6 validation-selected hybrid pipeline.")
+    parser = argparse.ArgumentParser(description="Run the validation-selected YOLO and MobileNetV2 pipeline.")
     parser.add_argument("images", nargs="+", type=Path)
     parser.add_argument("--device", default="cpu", choices=("cpu", "cuda:0"))
     args = parser.parse_args()
@@ -24,7 +24,7 @@ def main():
         with path.open("rb") as stream:
             image = decode_rgb(stream)
         detections = predictor.predict(image, confidence=0.25, image_size=416,
-                                       padding=0.05, iou=0.7)
+                                       padding=0.05, iou=0.5)
         print(json.dumps({"image": str(path), "detections": detections}))
 
 

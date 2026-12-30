@@ -40,7 +40,7 @@ const sections: { id: string; title: string; content: ReactNode }[] = [
     <p>A photo of a mixed waste pile can contain several materials. A single image label cannot tell a sorter which item is glass or where the plastic is. EcoVision studies both questions on still photographs.</p>
     <p>The standalone objective was {outcomes[0].target}% test accuracy and {outcomes[1].target}% macro F1. The hybrid experiment measures how many objects the system can both locate and label correctly.</p>
     <p>The scope covers {rows.map(row => row.name.toLowerCase()).join(', ')}. Local recycling rules, safe handling and automated sorting decisions fall outside the project.</p>
-    <div className="flex flex-wrap gap-3"><Link to="/classification">Classification demo</Link><Link to="/detection">Detection demo</Link><Link to="/how-it-works">Visual walkthrough</Link></div>
+    <div className="flex flex-wrap gap-3"><Link to="/classification">Classification</Link><Link to="/detection">Detection</Link><Link to="/how-it-works">Visual walkthrough</Link></div>
   </> },
   { id: 'datasets', title: 'Datasets & preparation', content: <>
     <p>RealWaste supplied {collection.realWaste} images and TrashNet supplied {collection.trashNet}. Food organics and vegetation share the organic label. Cleaning excluded {collection.excluded} out-of-scope images, {collection.duplicate} same-label duplicate and {collection.conflicting} conflicting images. The team split each class separately with seed {collection.seed}.</p>
@@ -88,7 +88,7 @@ const sections: { id: string; title: string; content: ReactNode }[] = [
   { id: 'setup', title: 'Technology & installation', content: <>
     <p>The browser app uses React, TypeScript, React Router, Tailwind CSS, Lucide and Recharts. Vite serves the app and builds static assets. Python, PyTorch and Ultralytics power the separate research workflow.</p>
     <h3>Start the frontend</h3>
-    <p>Install Node.js with npm. From a checkout containing the frontend directory, run these commands and open the local URL printed by Vite. The demos work without Python or model weights.</p>
+    <p>Install Node.js with npm. From a checkout containing the frontend directory, run these commands and open the local URL printed by Vite. Predictions require FastAPI and both checkpoints.</p>
     <Snippet>{`cd frontend
 npm ci
 npm run dev`}</Snippet>
@@ -111,14 +111,14 @@ npm run preview`}</Snippet>
     </details>
   </> },
   { id: 'integration', title: 'API integration', content: <>
-    <p className="rounded-xl bg-[#eee8da] p-5"><strong>FastAPI is pending.</strong> Leave both URLs empty for local demos. Classification uses fixed examples and detection uses a sample scene with hand-placed boxes. Neither demo sends uploads to a server.</p>
+    <p className="rounded-xl bg-[#eee8da] p-5">Start FastAPI from the repository root with <code>python -m uvicorn backend:app</code>. Vite proxies /api/classify and /api/predict to port 8000.</p>
     <p>To connect a compatible service, create <code>frontend/.env.local</code>. Set either variable to the full URL supplied by the service operator. Vite exposes these values to the browser, so keep secrets out of them.</p>
     <Snippet>{`VITE_CLASSIFICATION_URL=
 VITE_DETECTION_URL=`}</Snippet>
-    <p>Restart Vite or rebuild for deployment. Each configured page defaults to Live API. Running live inference sends the selected image to that service. Choose a demo in the mode selector to stay local.</p>
+    <p>Restart Vite or rebuild for deployment. Each configured page defaults to Live API. Running live inference sends the selected image to that service.</p>
     <details><summary>What the existing frontend checks</summary>
       <p>The client in <code>src/services/api.ts</code> sends a multipart POST with the image in the <code>file</code> field, uses a 30-second timeout and reads JSON. Both parsers check for a nonnegative durationMs.</p>
-      <p><code>parsePrediction</code> checks probabilities for all five classes that sum to one within tolerance. <code>parseDetection</code> checks the detections array, material labels, both confidence scores and normalized boxes within the image. These checks describe the current client. Server routes remain unspecified.</p>
+      <p><code>parsePrediction</code> checks probabilities for all five classes that sum to one within tolerance. <code>parseDetection</code> checks the detections array, material labels, both confidence scores and normalized boxes within the image. These checks describe the current client.</p>
     </details>
   </> },
   { id: 'references', title: 'References & figures', content: <>
@@ -202,7 +202,7 @@ export function Documentation() {
       <header className="mb-10 border-b border-emerald-950/20 pb-9">
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald-800">EcoVision AI / Research snapshot {revision}</p>
         <h1 className="editorial my-5 text-[clamp(2.15rem,6vw,5.5rem)] leading-none">Project <em className="text-emerald-700">Documentation</em></h1>
-        <p className="max-w-2xl text-lg">Follow a waste image from dataset preparation to a material prediction, review the evidence or set up the demos locally.</p>
+        <p className="max-w-2xl text-lg">Follow a waste image from dataset preparation to a material prediction, review the evidence or set up the application locally.</p>
       </header>
       <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
         <SectionIndex />

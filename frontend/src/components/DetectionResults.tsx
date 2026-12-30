@@ -68,7 +68,6 @@ export function DetectionResults({ state, file, selected, select }: Selection & 
   return (
     <>
       <div role="status" className="mt-5">
-        {state.demo && <p className="mb-3 font-semibold text-emerald-200">Simulation · All scores, boxes and times are examples.</p>}
         <p className="flex flex-wrap items-center justify-between gap-2">
           <strong>{detections.length} {detections.length === 1 ? 'detection' : 'detections'}</strong>
           <span className="text-sm">Processing · {durationMs} ms</span>

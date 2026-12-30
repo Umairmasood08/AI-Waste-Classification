@@ -2,7 +2,7 @@ import { classes } from '../types/classification'
 import type { Detection, DetectionReport } from '../types/detection'
 import { isRecord, postImage } from './api'
 
-export const detectionEndpoint = import.meta.env.VITE_DETECTION_URL?.trim() as string | undefined
+export const detectionEndpoint = import.meta.env.VITE_DETECTION_URL?.trim() || '/api/predict'
 
 function fraction(value: unknown): value is number {
   return typeof value === 'number' && value >= 0 && value <= 1
@@ -26,6 +26,5 @@ export function parseDetection(data: unknown): DetectionReport {
 }
 
 export async function detect(file: File, signal: AbortSignal) {
-  if (!detectionEndpoint) throw new Error('No detection service configured.')
   return parseDetection(await postImage(detectionEndpoint, file, signal))
 }

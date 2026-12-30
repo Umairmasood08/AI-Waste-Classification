@@ -28,15 +28,13 @@ function ProbabilityChart({ scores }: { scores: Scores }) {
   )
 }
 
-export function ClassificationResults({ state, reset, useDemo }: {
+export function ClassificationResults({ state, reset }: {
   state: ResultState
   reset: () => void
-  useDemo: () => void
 }) {
   if (state.status === 'error') return (
     <div role="alert" className="my-auto py-10">
       <p>{state.message}</p>
-      <button className="mt-4 min-h-11 cursor-pointer underline" onClick={useDemo}>Switch to development demo</button>
     </div>
   )
   if (state.status !== 'success') return (
@@ -51,14 +49,14 @@ export function ClassificationResults({ state, reset, useDemo }: {
   return (
     <>
       <div role="status">
-        <p className="text-sm font-semibold text-emerald-200">{state.demo ? 'Simulated result · Unrelated to your image' : 'MobileNetV2 prediction'}</p>
+        <p className="text-sm font-semibold text-emerald-200">MobileNetV2 prediction</p>
         <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-serif text-5xl capitalize">{category}</h3>
           <span>{percent.format(confidence)} confidence</span>
         </div>
-        <p className="mt-2 text-sm text-emerald-100">{state.demo ? 'Simulated inference' : 'Inference'} · {durationMs} ms</p>
+        <p className="mt-2 text-sm text-emerald-100">Inference · {durationMs} ms</p>
         {confidence < warningThreshold && <p className="mt-4 rounded-lg bg-amber-100 p-3 text-sm text-amber-950">
-          Low confidence (below 60%). {state.demo ? 'This example illustrates an uncertain result.' : 'Try a clearer photo with one item in focus.'}
+          Low confidence (below 60%). Try a clearer photo with one item in focus.
         </p>}
       </div>
       <ProbabilityChart scores={probabilities} />

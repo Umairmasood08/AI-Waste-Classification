@@ -101,7 +101,7 @@ export function About() {
       <section className="grid gap-6 border-t border-emerald-950/20 py-10 lg:grid-cols-[2fr_3fr]">
         <h2 className={heading}>Where we go <em>next.</em></h2>
         <div className="space-y-4">
-          <p>Small or overlapping objects can escape detection. An unfamiliar item can still receive a confident label. The web demos use simulated results while FastAPI integration is pending.</p>
+          <p>Small or overlapping objects can escape detection. An unfamiliar item can still receive a confident label. The web application sends uploaded images to FastAPI for inference.</p>
           <p>Testing on new scenes and reviewing ambiguous annotations could help assess whether the system is ready for classroom sorting exercises or human-reviewed campus waste audits.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link className={action} to="/documentation">Project Documentation <ArrowRight size={17} aria-hidden="true" /></Link>

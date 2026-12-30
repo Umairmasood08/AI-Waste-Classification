@@ -13,6 +13,11 @@ CLASSIFIER = ROOT / "runs/mobilenetv2-phase6b/best.pt"
 DETECTOR = ROOT / "runs/yolo-phase6a/weights/best.pt"
 
 
+def predict_image(predictor, image):
+    """Shared validation-selected settings for the CLI and HTTP API."""
+    return predictor.predict(image, confidence=0.25, image_size=416, padding=0.05, iou=0.5)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run the validation-selected YOLO and MobileNetV2 pipeline.")
     parser.add_argument("images", nargs="+", type=Path)
@@ -23,8 +28,7 @@ def main():
     for path in args.images:
         with path.open("rb") as stream:
             image = decode_rgb(stream)
-        detections = predictor.predict(image, confidence=0.25, image_size=416,
-                                       padding=0.05, iou=0.5)
+        detections = predict_image(predictor, image)
         print(json.dumps({"image": str(path), "detections": detections}))
 
 

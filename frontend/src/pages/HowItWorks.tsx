@@ -46,7 +46,7 @@ export function HowItWorks() {
         ))}
         <div className="mt-6 flex flex-wrap gap-6 font-semibold text-emerald-800">
           <Link className="flex items-center gap-2 hover:underline" to="/research">Research &amp; Results <ArrowUpRight size={16} /></Link>
-          <Link className="flex items-center gap-2 hover:underline" to="/detection">Explore the detection demo <ArrowUpRight size={16} /></Link>
+          <Link className="flex items-center gap-2 hover:underline" to="/detection">Detect waste in a photo <ArrowUpRight size={16} /></Link>
         </div>
       </section>
     </article>

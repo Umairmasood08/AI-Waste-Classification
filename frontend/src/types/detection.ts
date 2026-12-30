@@ -12,7 +12,7 @@ export type DetectionReport = { detections: Detection[]; durationMs: number }
 export type DetectionState =
   | { status: 'empty' | 'checking' | 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'success'; report: DetectionReport; demo: boolean }
+  | { status: 'success'; report: DetectionReport }
 
 export const colors: Record<Category, string> = {
   plastic: '#145b91', paper: '#814610', glass: '#006550', metal: '#59448c', organic: '#49611b',

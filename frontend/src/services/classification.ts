@@ -1,7 +1,7 @@
 import { isRecord, postImage } from './api'
 import { classes, type Prediction, type Scores } from '../types/classification'
 
-export const endpoint = import.meta.env.VITE_CLASSIFICATION_URL?.trim() as string | undefined
+export const endpoint = import.meta.env.VITE_CLASSIFICATION_URL?.trim() || '/api/classify'
 
 function validScores(value: unknown): value is Scores {
   if (!isRecord(value) || Object.keys(value).length !== classes.length) return false
@@ -24,6 +24,5 @@ export function parsePrediction(data: unknown): Prediction {
 
 // FastAPI contract: POST multipart field "file", return { probabilities, durationMs }.
 export async function classify(file: File, signal: AbortSignal): Promise<Prediction> {
-  if (!endpoint) throw new Error('No classification service is configured.')
   return parsePrediction(await postImage(endpoint, file, signal))
 }

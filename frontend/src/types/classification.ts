@@ -8,7 +8,7 @@ export type Prediction = {
 export type ResultState =
   | { status: 'empty' | 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'success'; prediction: Prediction; demo: boolean }
+  | { status: 'success'; prediction: Prediction }
 
 export function bestCategory(scores: Scores): Category {
   return classes.reduce((best, key) => scores[key] > scores[best] ? key : best)

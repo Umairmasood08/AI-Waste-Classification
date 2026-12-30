@@ -34,7 +34,7 @@ function ModelGuide() {
         { title: 'Classification', model: 'MobileNetV2', path: '/classification', crop: '1010 0 500 550',
           description: 'MobileNetV2 extracts visual features from one photo and selects a single material category for the whole image.' },
         { title: 'Multi-object detection', model: 'YOLO11n', path: '/detection', crop: '0 0 1536 1024',
-          description: 'YOLO11n trained on waste scenes locates objects for a crop-aware MobileNetV2 classifier. Explore a simulated example.' },
+          description: 'YOLO11n trained on waste scenes locates objects for a crop-aware MobileNetV2 classifier. Try your own photo.' },
       ].map(({ title, model, path, crop, description }, index) => (
         <Link key={model} to={path} className={`group rounded-2xl p-6 sm:p-9 ${index ? 'bg-[#e5ebdc] md:col-span-3' : 'bg-[#10392e] text-white md:col-span-2'}`}>
           <div aria-hidden className="mb-9 flex items-center gap-4">

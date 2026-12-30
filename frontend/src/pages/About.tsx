@@ -9,9 +9,9 @@ const eyebrow = 'font-mono text-xs uppercase tracking-[0.16em] text-emerald-800'
 const heading = 'editorial text-4xl leading-[1.05] sm:text-5xl'
 const action = 'inline-flex min-h-11 items-center gap-2 font-semibold text-emerald-900 underline-offset-4 hover:underline'
 const team = [
-  ['Fareen Naz', 'Frontend developer', 'EcoVision AI web interface'],
-  ['Umair Masood', 'AI model developer', 'Waste classification and detection models'],
-  ['Additional team members', 'Names and roles pending', 'Contributions to be confirmed'],
+  ['Fareen Naz', 'Frontend Developer', 'Web interface and user experience.'],
+  ['Umair Masood', 'AI Model Developer', 'Model training, hybrid inference pipeline and quality assurance.'],
+  ['Asma Awan', 'Backend & AI Integration Developer', 'FastAPI development, model integration and API testing.'],
 ] as const
 
 const results = [
@@ -93,8 +93,8 @@ export function About() {
         </ul>
         <div className="mt-4 grid gap-5 rounded-2xl bg-[#e5ebdc] p-6 sm:p-8 md:grid-cols-3">
           <h3 className="font-serif text-3xl">Technology stack</h3>
-          <p><strong className="block">Web application</strong>React, TypeScript, React Router, Tailwind CSS, Vite and Recharts</p>
-          <p><strong className="block">Model development</strong>Python, PyTorch and Ultralytics</p>
+          <p><strong className="block">Frontend</strong>React, TypeScript, React Router, Tailwind CSS, Vite and Recharts</p>
+          <p><strong className="block">Backend &amp; AI</strong>FastAPI, Uvicorn, Python, PyTorch, torchvision, Ultralytics, YOLO11n and MobileNetV2</p>
         </div>
       </section>
 

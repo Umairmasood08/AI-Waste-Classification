@@ -2,6 +2,59 @@
 
 The project covers five categories: **plastic, paper, glass, metal and organic**. Phase 1 sets up the CPU environment, collects classification datasets and checks pretrained inference.
 
+## Run EcoVision locally
+
+Use Python 3.12 and Node.js 24 with npm. From the repository root in PowerShell, install the CPU dependencies and start FastAPI.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend:app --host 127.0.0.1 --port 8000
+```
+
+For inference, obtain the selected checkpoints from Umair and verify both hashes against the supplied SHA256SUMS.txt before installation. Use only trusted files. Keep them outside Git in the following locations and restart FastAPI after placing them.
+
+- `runs/yolo-phase6a/weights/best.pt` contains the YOLO11n detector.
+- `runs/mobilenetv2-phase6b/best.pt` contains the MobileNetV2 crop classifier.
+
+No training or dataset setup is necessary. Check [model readiness](http://127.0.0.1:8000/api/health) before predicting. If `ready` is false, inspect `missing` and the startup log. Valid uploads return HTTP 503 until both models initialize.
+
+In a second PowerShell window, start the frontend.
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open the URL Vite prints. Select Classification for one item or Detection for a scene. Vite forwards `/api` to localhost port 8000. Stop each server with Ctrl+C.
+
+### API and checks
+
+See [interactive API docs](http://127.0.0.1:8000/docs). Both POST routes take a multipart `file` field containing a JPEG, PNG or WebP up to 10 MiB and 20 megapixels. Images are oriented using EXIF. The app does not save uploads.
+
+- `POST /api/classify` returns five whole-image probabilities from the selected crop classifier. Standalone Phase 3 accuracy figures do not apply to this endpoint.
+- `POST /api/predict` calls the hybrid predictor with the selected 416px size, 0.25 confidence, 0.50 IoU and 5% padding. It returns normalized crop boxes (top-left x/y, width, height), categories, separate detector and material scores, total count and counts by material. Both endpoints report inference time in milliseconds.
+
+From the root, compare the HTTP result and original CLI on the same image once the checkpoints are available.
+
+```powershell
+curl.exe -F "file=@frontend/src/assets/materials.jpg" http://127.0.0.1:8000/api/predict
+.\.venv\Scripts\python.exe -m scripts.predict_improved frontend/src/assets/materials.jpg
+```
+
+With FastAPI running, run the following from `frontend`. Playwright starts the production preview on port 4173. For bundled Chromium, omit the Edge setting and run `npx playwright install chromium` once.
+
+```powershell
+npm.cmd run lint
+npm.cmd run validate:research
+npm.cmd run build
+$env:PLAYWRIGHT_CHANNEL = 'msedge'
+npx.cmd playwright test
+```
+
+The browser suite submits a bottle crop and a full scene. Tests require model readiness by default. Set `ALLOW_MISSING_MODELS=1` only for a separate unavailable-state check without checkpoints. With models ready it checks real responses and rendering. Model accuracy requires separate evaluation.
+
 ## Setup on Windows
 
 From the repository root with Python 3.12 installed:
@@ -118,7 +171,7 @@ The [Phase 6B report](reports/phase-6b.md) documents source-labeled crop prepara
 
 The [Phase 6C report](reports/phase-6c.md) compares complete hybrid pipelines on validation images and records the selected configuration. Run `python -m scripts.compare_hybrid` to regenerate the comparison. Run `python -m scripts.predict_improved path\to\image.jpg` for the selected pipeline. The original standalone classifier remains available through `scripts.predict_waste --mode classify`.
 
-The planned application will use React with Tailwind CSS and a FastAPI backend.
+The application uses React with Tailwind CSS and a FastAPI backend.
 
 ## Phase 7 validation diagnostics
 

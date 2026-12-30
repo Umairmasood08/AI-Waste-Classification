@@ -14,21 +14,9 @@ npm run dev
 
 Open the local URL printed by Vite. Stop the server with Ctrl+C. On Windows, use `npm.cmd` if PowerShell blocks the npm script. Run the remaining commands from `frontend/`.
 
-## Demo mode and optional integration
+## Live inference
 
-**FastAPI integration is pending.** The default demos require no backend, Python installation, weights or credentials.
-
-- Classification accepts one nonempty JPEG, PNG or WebP up to 10 MiB. Choose a standard or low-confidence example. The simulated result is independent of the uploaded photo.
-- Detection accepts the same formats for local preview. Run the sample demo to inspect a separate photo with hand-placed boxes, or choose the no-detections example. Demo uploads stay in the browser.
-
-Leave the following settings blank or unset for demos. To connect a compatible service, put its full endpoint URL in the corresponding entry in `.env.local` and restart Vite or rebuild.
-
-```dotenv
-VITE_CLASSIFICATION_URL=
-VITE_DETECTION_URL=
-```
-
-Each configured page defaults to live mode. Running live inference sends the selected image to that endpoint. Vite embeds these values in browser code, so never include secrets. The client posts multipart form data with a `file` field and a 30-second timeout. See `src/services/` for client validation. No server routes are assumed.
+Follow the [backend setup](../README.md#run-ecovision-locally) first. Vite proxies /api to FastAPI on 127.0.0.1:8000 during development and preview. Classification and detection send the selected JPEG, PNG or WebP as multipart field file with a 30-second timeout. In production route /api to FastAPI before the SPA fallback. Set VITE_CLASSIFICATION_URL or VITE_DETECTION_URL before building only to override these routes. Values are public.
 
 ## Check and preview
 
